@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry 🐻❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #fff0f5 50%, #ffe4e1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .page.hidden {
+            display: none;
+        }
+
+        /* Page 1 - Angry Bears */
+        .page1 {
+            animation: slideInDown 0.6s ease;
+        }
+
+        /* Page 2 - Success */
+        .page2 {
+            animation: slideInUp 0.6s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #d4478b;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(212, 71, 139, 0.2);
+            animation: bounce 0.8s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .emoji-container {
+            font-size: 120px;
+            margin: 30px 0;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .gif-container {
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(212, 71, 139, 0.3);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .gif-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffc9e3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            animation: wiggle 0.6s ease infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            font-size: 1.2em;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #e84a5f 100%);
+            color: white;
+            position: relative;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(232, 74, 95, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            color: white;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .success-message {
+            font-size: 2em;
+            color: #d4478b;
+            margin: 30px 0;
+            line-height: 1.6;
+            animation: fadeInScale 0.6s ease;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Floating Hearts */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 4s ease-in infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(-100vh) rotate(360deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg) scale(0);
+            }
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #d4478b;
+            margin-top: 30px;
+            font-size: 1em;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Page 1: Angry Bears -->
+        <div class="page page1" id="page1">
+            <h1>Are you still angry with me?</h1>
+            <div class="emoji-container">🐻😠</div>
+            <div class="gif-container">
+                <img src="bear.gif" class="bear-gif">
+
+            </div>
+            <div class="buttons-container">
+                <button class="yes-btn" id="yesBtn">YES</button>
+                <button class="no-btn" id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <!-- Page 2: Hugging Bears -->
+        <div class="page page2 hidden" id="page2">
+            <h1>You're the best! 💕</h1>
+            <div class="emoji-container">🐻❤️</div>
+            <div class="gif-container">
+               <img src="hug.gif" class="bear-gif">
+            </div>
+            <p class="success-message">
+                Yay! I knew you'd forgive me<br>
+                ab toh baat karlo yr plzz 🐻❤️
+            </p>
+            <button class="reset-btn" id="resetBtn">Try Again?</button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('heartsContainer');
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Button interactions
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+
+        let moveCount = 0;
+
+        yesBtn.addEventListener('mouseenter', () => {
+            moveCount++;
+            const randomX = Math.random() * (window.innerWidth - 100);
+            const randomY = Math.random() * (window.innerHeight - 100);
+            yesBtn.style.position = 'fixed';
+            yesBtn.style.left = randomX + 'px';
+            yesBtn.style.top = randomY + 'px';
+            yesBtn.style.transition = 'all 0.2s ease';
+            
+            if (moveCount > 5) {
+                yesBtn.innerHTML = '🏃 Gotcha!';
+            }
+        });
+
+        noBtn.addEventListener('click', () => {
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+            
+            // Trigger more hearts on success
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            page2.classList.add('hidden');
+            page1.classList.remove('hidden');
+            moveCount = 0;
+            yesBtn.innerHTML = 'YES';
+            yesBtn.style.position = 'relative';
+            yesBtn.style.left = 'auto';
+            yesBtn.style.top = 'auto';
+        });
+
+        // Play background music (soft ambient sound effect)
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playBackgroundMusic() {
+            const now = audioContext.currentTime;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            gain.gain.setValueAtTime(0.1, now);
+            osc.frequency.setValueAtTime(261.63, now); // Middle C
+            osc.frequency.exponentialRampToValueAtTime(440, now + 2);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 2);
+            
+            osc.start(now);
+            osc.stop(now + 2);
+        }
+
+        // Play soft music on interaction
+        document.addEventListener('click', playBackgroundMusic, { once: true });
+    </script>
+</body>
+</html>
